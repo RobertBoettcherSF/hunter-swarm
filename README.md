@@ -5,6 +5,8 @@ play as a team to keep that score low. The rules, the maze and the pieces are
 original. The game logic is plain Ada, compiled to WebAssembly. The page only
 draws, takes the buttons, and downloads reports.
 
+**Play it live:** https://robertboettchersf.github.io/hunter-swarm/
+
 The eater is a gold rounded square. The ghosts are Wisp, Bramble, Cinder and
 Mote, each a different shape. They are not cabinet artwork.
 
@@ -12,8 +14,9 @@ AI assistance was used to write this project.
 
 ## Play
 
-After a build, open `docs/index.html` in a browser. The page also compares
-its stamp with `docs/version.txt` when that file can be fetched.
+Open the live page, or after a build open `docs/index.html` in a browser.
+The page also compares its stamp with `docs/version.txt` when that file can
+be fetched.
 
 - **Start**, **Stop**, **Speed**, **Reset**.
 - **Grid seed** builds the maze. 0 is the fixed hand-made maze. Any other
@@ -66,27 +69,11 @@ The browser build uses `-gnatp` because that runtime cannot raise a failed
 check. The contracts stay in the source. `./run-tests.sh` compiles the same
 sources with checks on, and treats a warning as an error.
 
-## When the repository is public
+## Hosting
 
 The page is one file, `docs/index.html`, with `docs/version.txt` beside it.
-GitHub Pages can serve `/docs` on `main`:
-
-```sh
-gh api -X POST repos/RobertBoettcherSF/hunter-swarm/pages \
-  -f build_type=legacy -f 'source[branch]=main' -f 'source[path]=/docs'
-```
-
-The live URL is then `https://robertboettchersf.github.io/hunter-swarm/`.
-The workflow in `.github/workflows/pages.yml` deploys that same `docs/`
-folder when you run it by hand, or when the repository variable
-`ENABLE_PAGES` is `true`. Until then a push does not try to deploy.
-
-A commit-pinned link, after the repository is public:
-
-`https://rawcdn.githack.com/RobertBoettcherSF/hunter-swarm/<commit>/docs/index.html`
-
-Githack cannot serve a private repository. Do not announce a `/main/` URL;
-use the commit.
+GitHub Pages serves that `docs/` folder at
+https://robertboettchersf.github.io/hunter-swarm/.
 
 ## Layout
 
